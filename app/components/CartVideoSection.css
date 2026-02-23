@@ -1,0 +1,99 @@
+/* =============================================
+   J & A Collection — Cart Video Section
+   ============================================= */
+
+.cart-video-section {
+    width: 100%;
+    background-color: #f5f0e8;
+    padding: 0px 10% 60px;
+}
+
+.cart-video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.cart-video-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: #e5dfd5;
+}
+
+.cart-video-card__video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+}
+
+.cart-video-card__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.cart-video-card:hover .cart-video-card__video {
+    transform: scale(1.1);
+}
+
+.cart-video-card__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(90, 74, 30, 0.2) 0%,
+            transparent 60%);
+    transition: background 0.4s ease;
+}
+
+.cart-video-card:hover .cart-video-card__gradient {
+    background: rgba(90, 74, 30, 0.1);
+}
+
+.cart-video-card__label {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #ffffff;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cart-video-card:hover .cart-video-card__label {
+    transform: translateY(-10px);
+    letter-spacing: 6px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .cart-video-section {
+        padding: 0 5% 80px;
+    }
+
+    .cart-video-grid {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cart-video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-video-section {
+        padding: 0 20px 60px;
+    }
+}
